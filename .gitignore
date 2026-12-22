@@ -1,0 +1,8 @@
+**/data/
+**/checkpoints/
+*.log
+*.safetensors
+*.bin
+.env*
+__pycache__/
+.DS_Store
