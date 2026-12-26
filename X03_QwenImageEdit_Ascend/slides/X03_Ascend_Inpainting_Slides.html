@@ -26,10 +26,10 @@
   .slide {
     display: none;
     width: 100%; height: 100%;
-    padding: 44px 60px 68px;
+    padding: 40px 56px 64px;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 18px;
+    gap: 16px;
   }
   .slide.active { display: flex; }
   .tag {
@@ -44,23 +44,23 @@
     width: fit-content;
   }
   h1 { font-size: 40px; line-height: 1.25; }
-  h2 { font-size: 30px; line-height: 1.25; color: #fff; }
-  h3 { font-size: 19px; color: var(--accent); margin-bottom: 6px; }
-  p, li { font-size: 17px; line-height: 1.65; color: #dbe4ff; }
+  h2 { font-size: 29px; line-height: 1.25; color: #fff; }
+  h3 { font-size: 18px; color: var(--accent); margin-bottom: 6px; }
+  p, li { font-size: 16px; line-height: 1.6; color: #dbe4ff; }
   .subtitle { font-size: 20px; color: var(--muted); max-width: 860px; }
-  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; align-items: stretch; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; flex: 1; align-items: stretch; }
   .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; flex: 1; }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 20px 24px;
+    padding: 18px 22px;
     display: flex;
     flex-direction: column;
     gap: 8px;
   }
   .card ul { padding-left: 20px; }
-  .card li { margin-bottom: 6px; font-size: 16px; }
+  .card li { margin-bottom: 6px; font-size: 15.5px; }
   .img-card {
     background: var(--card);
     border: 1px solid var(--border);
@@ -71,22 +71,22 @@
     gap: 8px;
     align-items: center;
   }
-  .img-card img { max-width: 100%; max-height: 215px; object-fit: contain; border-radius: 8px; }
+  .img-card img { max-width: 100%; max-height: 210px; object-fit: contain; border-radius: 8px; }
   .img-card span { font-size: 14px; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
-  th, td { padding: 11px 15px; text-align: left; border-bottom: 1px solid var(--border); font-size: 15px; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14.5px; line-height: 1.5; }
   th { background: #192444; color: var(--accent); font-weight: 600; }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     background: rgba(148,163,184,0.16);
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 14px;
+    font-size: 13.5px;
     color: #93c5fd;
   }
   .center-hero { justify-content: center; }
   .nav {
-    position: fixed; bottom: 18px; right: 32px; left: 32px;
+    position: fixed; bottom: 16px; right: 32px; left: 32px;
     display: flex; justify-content: space-between; align-items: center;
     font-size: 14px; color: var(--muted);
   }
@@ -111,11 +111,11 @@
   <section class="slide active center-hero">
     <span class="tag">项目三 · 零基础大白话入门</span>
     <h1>在华为昇腾 910B2 上<br/>搭建“指哪改哪”的 AI 局部改图工具</h1>
-    <p class="subtitle">不讲枯燥公式，用大白话搞懂：文件放哪、模型怎么干活、哪些命令在终端敲、哪些指标该怎么看</p>
+    <p class="subtitle">不讲枯燥公式，用大白话搞懂：Qwen-Image-Edit-2511 模型结构、Checkpoint/VAE 是什么、哪些命令在终端敲、哪些指标该怎么看</p>
     <div class="grid2" style="flex:0; margin-top:20px;">
       <div class="card">
         <h3>用的什么卡？</h3>
-        <p>华为昇腾 910B2（64 GB 超大显存），国产算力单卡即可跑通</p>
+        <p>华为昇腾 910B2（64 GB 超大显存），单卡即可完整运行 53.8 GB 模型</p>
       </div>
       <div class="card">
         <h3>最终做出什么？</h3>
@@ -150,22 +150,23 @@
 
   <!-- Slide 3 -->
   <section class="slide">
-    <span class="tag">02 · 大白话讲原理（一）</span>
-    <h2>53.8 GB 的大模型里面，其实是个“三人美术工作室”</h2>
+    <span class="tag">02 · 模型全貌分析</span>
+    <h2><code>Qwen-Image-Edit-2511</code> 是个什么样的模型？</h2>
     <div class="grid2">
       <div class="card">
-        <h3>三个角色各司其职</h3>
+        <h3>模型定位与特点</h3>
         <ul>
-          <li><strong>1. 眼睛和翻译官（Qwen2.5-VL）</strong>：先看懂你传进去的图片，再读懂你写的中文要求，把要求翻译成画师能听懂的“草图指令”。</li>
-          <li><strong>2. 真正动笔的画师（MMDiT 扩散模型）</strong>：从一团模糊噪点开始，一步步涂改精修（默认 20 遍），把你要改的地方画出来。</li>
-          <li><strong>3. 压缩包与还原器（VAE）</strong>：原图太大直接画太慢，它先把图片压缩成小号“密码本”，画完后再由它解压还原成高清大图。</li>
+          <li><strong>专为“指令改图”而生</strong>：不同于普通“文生图”（从零瞎画），它能同时接收<strong>原图 + 参考图 + 中文指令</strong>，精准理解“改哪里、保留哪里”。</li>
+          <li><strong>为什么下下来有 53.8 GB（36 个文件）？</strong><br/>因为它是“原生 BF16 高精度全家桶”，把看图的、读字的、画画的、压缩还原的模块全打包在了一起。</li>
+          <li><strong>为什么 910B2 单卡能稳稳跑起来？</strong><br/>910B2 有 <strong>64 GB HBM 显存</strong>，配合“轮流上场（CPU Offload）”策略，峰值只占 ~39 GB，完全够用。</li>
         </ul>
       </div>
       <div class="card">
-        <h3>为什么换了流水线才改得动？</h3>
+        <h3>什么是 Checkpoint（权重分片）？</h3>
         <ul>
-          <li><strong>旧方法（InpaintPipeline）为什么不行？</strong><br/>就像“画师每画一笔，旁边都有人拿橡皮擦把原图盖回去”，结果画面几乎没变化。</li>
-          <li><strong>新方法（QwenImageEditPlusPipeline）</strong><br/>原生适配这个模型：同时看懂原图、参考图和中文要求，直接重画目标区域。</li>
+          <li><strong>大白话解释</strong>：Checkpoint 就是模型训练完存下来的“脑子记忆文件（<code>.safetensors</code>）”。</li>
+          <li><strong>为什么要拆成 <code>00001-of-00005</code> 好几份？</strong><br/>单个权重文件太大（二三十 GB），网络下载一断就得重来。拆成多卷“分片”后，既方便断点续传，加载时也会自动按顺序拼回完整大脑。</li>
+          <li><strong>一定要用 <code>QwenImageEditPlusPipeline</code></strong>：<br/>旧的 <code>InpaintPipeline</code> 会在每步把原图强行盖回去，导致改不动；<code>Plus</code> 版才是它的原生搭档。</li>
         </ul>
       </div>
     </div>
@@ -173,7 +174,50 @@
 
   <!-- Slide 4 -->
   <section class="slide">
-    <span class="tag">02 · 大白话讲原理（二）</span>
+    <span class="tag">02 · 大白话拆解核心名词</span>
+    <h2>下载的 53.8 GB 里，5 个核心组件分别干什么？</h2>
+    <table>
+      <thead>
+        <tr><th>组件名称</th><th>大白话外号</th><th>它在干什么？</th><th>实战关键要点</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Text / Vision Encoder</strong><br/>(<code>Qwen2.5-VL</code>)</td>
+          <td><strong>眼睛和翻译官</strong></td>
+          <td>先看懂你传的原图/参考图，再读懂中文要求，翻译成画师能算的数字信号。</td>
+          <td>占 4 个分片；算完后会先退回内存休息，把显存让给画师。</td>
+        </tr>
+        <tr>
+          <td><strong>Transformer</strong><br/>(<code>MMDiT</code>)</td>
+          <td><strong>真正动笔的画师</strong></td>
+          <td>在压缩后的“草稿纸（潜空间）”上涂改精修，决定新内容长什么样。</td>
+          <td>体积最大（5 个分片），是整个推理最耗时、最吃算力的部分。</td>
+        </tr>
+        <tr>
+          <td><strong>VAE</strong><br/>(变分自编码器)</td>
+          <td><strong>压缩包与还原器</strong></td>
+          <td>原图几百万像素直接画太慢，VAE 先把图压缩成小“密码本”，画完再解压回高清大图。</td>
+          <td><span class="warn">重点</span>：910B2 显存大，务必关闭 <code>enable_tiling()</code>，防止切块解压留网格线！</td>
+        </tr>
+        <tr>
+          <td><strong>Scheduler</strong><br/>(调度器)</td>
+          <td><strong>画画节拍器</strong></td>
+          <td>控制画师总共改几步（<code>steps=20</code>）、每一步擦掉多少模糊噪点。</td>
+          <td>步数越多越精细但越慢（8 步快、20 步稳）。</td>
+        </tr>
+        <tr>
+          <td><strong>BF16 + CPU Offload</strong></td>
+          <td><strong>省空间账本 + 轮流上场</strong></td>
+          <td><code>BF16</code> 比传统 FP32 省一半显存；<code>Offload</code> 让不干活的模块暂存内存。</td>
+          <td>两招配合把 53.8 GB 模型稳稳压在 ~39 GB 显存内运行。</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Slide 5 -->
+  <section class="slide">
+    <span class="tag">02 · 局部融合原理</span>
     <h2>改完之后怎么拼回原图才不“假”？</h2>
     <div class="grid2">
       <div class="card">
@@ -181,23 +225,23 @@
         <ul>
           <li>不切框，让画师直接把整张图输出，靠提示词约束“只改开衫，别动脸”。</li>
           <li><strong>好处</strong>：没有拼接边界，天空和衣服过渡非常自然。</li>
-          <li><strong>注意</strong>：因为整张图过了一遍“压缩和解压”，原图上的微小文字可能会稍微柔化一点。</li>
+          <li><strong>注意</strong>：因为整张图过了一遍 VAE 压缩和解压，原图上的微小文字可能会稍微柔化一点。</li>
         </ul>
       </div>
       <div class="card">
         <h3>方式 B：PS 套索外扩 + 边缘涂虚贴回（适合去水印/去小票）</h3>
         <ul>
-          <li><strong>往外多圈一点（外扩）</strong>：让画师看清周围桌面是什么颜色，才不会涂出一块违和的木头色。</li>
-          <li><strong>边缘涂虚（羽化）</strong>：把贴上去的边缘抹虚，看不出贴纸边。</li>
+          <li><strong>往外多圈一点（外扩 40px）</strong>：让画师看清周围桌面是什么颜色，才不会涂出一块违和的木头色。</li>
+          <li><strong>边缘涂虚（羽化 20px）</strong>：把贴上去的边缘抹虚，看不出贴纸边。</li>
           <li><strong>最大好处</strong>：圈外面的日历小字、人物，<span class="ok">一个像素都不会动</span>！</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Slide 5 -->
+  <!-- Slide 6 -->
   <section class="slide">
-    <span class="tag">02 · 大白话讲原理（三）</span>
+    <span class="tag">02 · 国产算力适配</span>
     <h2>为什么国产 910B2 上需要放一个“翻译小补丁”？</h2>
     <div class="card">
       <h3><code>sitecustomize.py</code> 的作用：让新软件听懂老系统的语言</h3>
@@ -215,7 +259,7 @@
     </div>
   </section>
 
-  <!-- Slide 6 -->
+  <!-- Slide 7 -->
   <section class="slide">
     <span class="tag">03 · 文件放哪 &amp; 怎么分工</span>
     <h2>哪些放仓库、哪些自己下？哪些在终端敲、哪些在 Notebook 点？</h2>
@@ -237,7 +281,7 @@
     </div>
   </section>
 
-  <!-- Slide 7 -->
+  <!-- Slide 8 -->
   <section class="slide">
     <span class="tag">04 · 4 个最容易踩的坑</span>
     <h2>照着做之前，先记住这 4 条保命法则</h2>
@@ -261,7 +305,7 @@
     </div>
   </section>
 
-  <!-- Slide 8 -->
+  <!-- Slide 9 -->
   <section class="slide">
     <span class="tag">05 · 核心指标怎么看</span>
     <h2>跑完代码看到的这些数字，到底有什么用？</h2>
@@ -298,14 +342,14 @@
     </table>
   </section>
 
-  <!-- Slide 9 -->
+  <!-- Slide 10 -->
   <section class="slide">
     <span class="tag">06 · 零基础 4 步学习安排</span>
     <h2>按这个顺序学，1 小时内从零跑通项目三</h2>
     <div class="grid2">
       <div class="card">
         <h3>第 1 步（20 分钟）：终端搭好地基</h3>
-        <p>拉取仓库 -> 建 <code>qwen_edit_env</code> -> 装 <code>requirements.txt</code> -> 放进 <code>sitecustomize.py</code> -> 魔搭下载 53.8 GB 模型。</p>
+        <p>建 <code>qwen_edit_env</code> -> 装 <code>requirements.txt</code> -> 放进 <code>sitecustomize.py</code> -> 魔搭下载 53.8 GB 模型。</p>
       </div>
       <div class="card">
         <h3>第 2 步（20 分钟）：Notebook 跑通 4 个案例</h3>
@@ -319,20 +363,6 @@
         <h3>第 4 步（10 分钟）：打开网页画板自由发挥</h3>
         <p>终端启动 <code>app_ascend.py</code>，通过 SSH <code>-L 7860:127.0.0.1:7860</code> 在自己电脑浏览器里用画笔涂抹改图。</p>
       </div>
-    </div>
-  </section>
-
-  <!-- Slide 10 -->
-  <section class="slide center-hero">
-    <span class="tag">07 · 全部文件已就位</span>
-    <h2>现在就可以对照仓库开始复现！</h2>
-    <div class="card" style="margin-top:16px;">
-      <ul>
-        <li><strong>零基础入门 Notebook</strong>：<code>X03_QwenImageEdit_Ascend/local_inpainting_ascend_tutorial.ipynb</code></li>
-        <li><strong>5 张示例原图（无需再找）</strong>：<code>X03_QwenImageEdit_Ascend/assets/</code></li>
-        <li><strong>网页画板启动脚本</strong>：<code>X03_QwenImageEdit_Ascend/app_ascend.py</code></li>
-        <li><strong>锁定依赖与小补丁</strong>：<code>requirements.txt</code> · <code>sitecustomize.py</code></li>
-      </ul>
     </div>
   </section>
 
