@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>基于昇腾 910B2 的 Qwen-Image-Edit 局部重绘零基础实战</title>
+<title>零基础入门：在昇腾 910B2 上部署 Qwen-Image-Edit 局部改图</title>
 <style>
   :root {
     --bg: #0b1020;
@@ -12,7 +12,6 @@
     --text: #eef2ff;
     --muted: #9aa8cc;
     --accent: #38bdf8;
-    --accent2: #a78bfa;
     --ok: #34d399;
     --warn: #fbbf24;
   }
@@ -27,10 +26,10 @@
   .slide {
     display: none;
     width: 100%; height: 100%;
-    padding: 48px 64px 72px;
+    padding: 44px 60px 68px;
     flex-direction: column;
     justify-content: flex-start;
-    gap: 20px;
+    gap: 18px;
   }
   .slide.active { display: flex; }
   .tag {
@@ -44,11 +43,11 @@
     border-radius: 999px;
     width: fit-content;
   }
-  h1 { font-size: 42px; line-height: 1.2; letter-spacing: -0.5px; }
-  h2 { font-size: 32px; line-height: 1.25; color: #fff; }
-  h3 { font-size: 19px; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 40px; line-height: 1.25; }
+  h2 { font-size: 30px; line-height: 1.25; color: #fff; }
+  h3 { font-size: 19px; color: var(--accent); margin-bottom: 6px; }
   p, li { font-size: 17px; line-height: 1.65; color: #dbe4ff; }
-  .subtitle { font-size: 20px; color: var(--muted); max-width: 820px; }
+  .subtitle { font-size: 20px; color: var(--muted); max-width: 860px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; flex: 1; align-items: stretch; }
   .grid4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; flex: 1; }
   .card {
@@ -72,15 +71,10 @@
     gap: 8px;
     align-items: center;
   }
-  .img-card img {
-    max-width: 100%;
-    max-height: 215px;
-    object-fit: contain;
-    border-radius: 8px;
-  }
+  .img-card img { max-width: 100%; max-height: 215px; object-fit: contain; border-radius: 8px; }
   .img-card span { font-size: 14px; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; }
-  th, td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 15px; }
+  th, td { padding: 11px 15px; text-align: left; border-bottom: 1px solid var(--border); font-size: 15px; }
   th { background: #192444; color: var(--accent); font-weight: 600; }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -115,64 +109,63 @@
 
   <!-- Slide 1 -->
   <section class="slide active center-hero">
-    <span class="tag">项目三 · 零基础入门实战</span>
-    <h1>基于昇腾 910B2 部署<br/>Qwen-Image-Edit AI 局部重绘</h1>
-    <p class="subtitle">从零搭建国产算力环境、理解多模态图像编辑原理、跑通 4 类实战案例并上线交互式 Gradio WebUI</p>
-    <div class="grid2" style="flex:0; margin-top:24px;">
+    <span class="tag">项目三 · 零基础大白话入门</span>
+    <h1>在华为昇腾 910B2 上<br/>搭建“指哪改哪”的 AI 局部改图工具</h1>
+    <p class="subtitle">不讲枯燥公式，用大白话搞懂：文件放哪、模型怎么干活、哪些命令在终端敲、哪些指标该怎么看</p>
+    <div class="grid2" style="flex:0; margin-top:20px;">
       <div class="card">
-        <h3>硬件与基础环境</h3>
-        <p>Ascend 910B2（64 GB HBM）· CANN 8.0.RC3 · PyTorch 2.4.0</p>
+        <h3>用的什么卡？</h3>
+        <p>华为昇腾 910B2（64 GB 超大显存），国产算力单卡即可跑通</p>
       </div>
       <div class="card">
-        <h3>核心模型与仓库</h3>
-        <p>Qwen/Qwen-Image-Edit-2511（BF16）· <code>1yu2/llm-lab/X03_QwenImageEdit_Ascend</code></p>
+        <h3>最终做出什么？</h3>
+        <p>1 份零基础教程 Notebook + 4 类改图实测 + 1 个网页画板（WebUI）</p>
       </div>
     </div>
   </section>
 
   <!-- Slide 2 -->
   <section class="slide">
-    <span class="tag">01 · 项目目标与实测成果</span>
-    <h2>4 类局部图像重绘任务（910B2 实测对比图）</h2>
+    <span class="tag">01 · 我们要做出的 4 个效果</span>
+    <h2>只改想改的地方，其他地方尽量不动</h2>
     <div class="grid4">
       <div class="img-card">
         <img src="../outputs/case1_4_remove_v4.png" alt="物品消除" />
-        <span>示例 1：物品消除（4.png 去小票，遮罩外 100% 保留原图）</span>
+        <span>1. 抹掉多余物体（去掉右下角小票，旁边小字完全不糊）</span>
       </div>
       <div class="img-card">
         <img src="../outputs/case2_2clothes_swap.png" alt="参考图换衣" />
-        <span>示例 2：参考图衣物替换（2-clothes.png 换球衣）</span>
+        <span>2. 按参考图换衣服（给人物换上参考图里的球衣）</span>
       </div>
       <div class="img-card">
         <img src="../outputs/case3_1style_v4.png" alt="局部油画风" />
-        <span>示例 3：风格化局部重绘（1-style.png 仅开衫改油画风）</span>
+        <span>3. 局部换画风（只把开衫变油画，脸和杯子保持真实照片）</span>
       </div>
       <div class="img-card">
         <img src="../outputs/case4_3_balloon_v4.png" alt="文本引导生成" />
-        <span>示例 4：文本引导局部生成（3.png 蓝天加红色热气球）</span>
+        <span>4. 看文字加物体（按原图画风在蓝天加一个红色热气球）</span>
       </div>
     </div>
   </section>
 
   <!-- Slide 3 -->
   <section class="slide">
-    <span class="tag">02 · 核心知识点（一）</span>
-    <h2>Qwen-Image-Edit-2511 模型架构拆解</h2>
+    <span class="tag">02 · 大白话讲原理（一）</span>
+    <h2>53.8 GB 的大模型里面，其实是个“三人美术工作室”</h2>
     <div class="grid2">
       <div class="card">
-        <h3>三大核心组件（共 53.8 GB）</h3>
+        <h3>三个角色各司其职</h3>
         <ul>
-          <li><strong>Qwen2.5-VL（Text/Vision Encoder）</strong>：同时“看懂”原图/参考图并“读懂”中文编辑指令，输出多模态条件特征。</li>
-          <li><strong>MMDiT Transformer（扩散主模型）</strong>：在潜空间（Latent Space）经过 20 步去噪迭代，完成局部语义修改。</li>
-          <li><strong>3D VAE（像素 ↔ 潜空间编码解码器）</strong>：把原图压缩到潜空间，再把编辑后的潜特征还原成高清像素图。</li>
+          <li><strong>1. 眼睛和翻译官（Qwen2.5-VL）</strong>：先看懂你传进去的图片，再读懂你写的中文要求，把要求翻译成画师能听懂的“草图指令”。</li>
+          <li><strong>2. 真正动笔的画师（MMDiT 扩散模型）</strong>：从一团模糊噪点开始，一步步涂改精修（默认 20 遍），把你要改的地方画出来。</li>
+          <li><strong>3. 压缩包与还原器（VAE）</strong>：原图太大直接画太慢，它先把图片压缩成小号“密码本”，画完后再由它解压还原成高清大图。</li>
         </ul>
       </div>
       <div class="card">
-        <h3>为什么选 <code>QwenImageEditPlusPipeline</code>？</h3>
+        <h3>为什么换了流水线才改得动？</h3>
         <ul>
-          <li><strong>原生支持指令编辑 + 多图参考</strong>：无需手写复杂工作流节点即可同时传入主图与参考图。</li>
-          <li><strong>对比 <code>InpaintPipeline</code> 的踩坑教训</strong>：强行用传统 Inpaint 会在每步采样把原图像素混回潜空间，导致“几乎没改”。</li>
-          <li><strong>保持原图宽高比（896px 对齐 16 倍数）</strong>：防止 16:9 横图或竖图在潜空间被压扁变形。</li>
+          <li><strong>旧方法（InpaintPipeline）为什么不行？</strong><br/>就像“画师每画一笔，旁边都有人拿橡皮擦把原图盖回去”，结果画面几乎没变化。</li>
+          <li><strong>新方法（QwenImageEditPlusPipeline）</strong><br/>原生适配这个模型：同时看懂原图、参考图和中文要求，直接重画目标区域。</li>
         </ul>
       </div>
     </div>
@@ -180,23 +173,23 @@
 
   <!-- Slide 4 -->
   <section class="slide">
-    <span class="tag">02 · 核心知识点（二）</span>
-    <h2>局部重绘的两条技术路线与融合原理</h2>
+    <span class="tag">02 · 大白话讲原理（二）</span>
+    <h2>改完之后怎么拼回原图才不“假”？</h2>
     <div class="grid2">
       <div class="card">
-        <h3>路线 A：全图语义编辑</h3>
+        <h3>方式 A：整张图直接交卷（适合换画风 / 加物体）</h3>
         <ul>
-          <li>整张图送入模型，靠 Prompt 约束“改哪里、保留哪里”。</li>
-          <li><strong>优点</strong>：无边界割裂感，适合风格迁移（如开衫油画风）、天空加物体（热气球）。</li>
-          <li><strong>缺点</strong>：整图都会经过一次 VAE 重建，小字/纹理可能轻微变柔。</li>
+          <li>不切框，让画师直接把整张图输出，靠提示词约束“只改开衫，别动脸”。</li>
+          <li><strong>好处</strong>：没有拼接边界，天空和衣服过渡非常自然。</li>
+          <li><strong>注意</strong>：因为整张图过了一遍“压缩和解压”，原图上的微小文字可能会稍微柔化一点。</li>
         </ul>
       </div>
       <div class="card">
-        <h3>路线 B：遮罩外扩 + 羽化融合（<code>blend_with_mask</code>）</h3>
+        <h3>方式 B：PS 套索外扩 + 边缘涂虚贴回（适合去水印/去小票）</h3>
         <ul>
-          <li><strong>Mask Grow（外扩）</strong>：把遮罩框向外扩 35–40 px，让模型看清周边背景纹理。</li>
-          <li><strong>GaussianBlur（羽化）</strong>：用半径 20 的高斯模糊软化边缘，消除“贴纸硬边”。</li>
-          <li><strong>优点</strong>：遮罩外 <span class="ok">100% 保留原图像素</span>，最适合去水印/去小票。</li>
+          <li><strong>往外多圈一点（外扩）</strong>：让画师看清周围桌面是什么颜色，才不会涂出一块违和的木头色。</li>
+          <li><strong>边缘涂虚（羽化）</strong>：把贴上去的边缘抹虚，看不出贴纸边。</li>
+          <li><strong>最大好处</strong>：圈外面的日历小字、人物，<span class="ok">一个像素都不会动</span>！</li>
         </ul>
       </div>
     </div>
@@ -204,19 +197,19 @@
 
   <!-- Slide 5 -->
   <section class="slide">
-    <span class="tag">02 · 核心知识点（三）</span>
-    <h2>国产算力 Ascend 910B2 迁移与兼容垫片</h2>
+    <span class="tag">02 · 大白话讲原理（三）</span>
+    <h2>为什么国产 910B2 上需要放一个“翻译小补丁”？</h2>
     <div class="card">
-      <h3>为什么需要 <code>sitecustomize.py</code>？（PyTorch 2.4.0 ↔ Diffusers 0.37.0）</h3>
+      <h3><code>sitecustomize.py</code> 的作用：让新软件听懂老系统的语言</h3>
+      <p>容器里自带的昇腾 PyTorch 2.4 比较老，而我们装的画图库（Diffusers 0.37）比较新，直接运行会“鸡同鸭讲”。放进这个 80 行的小补丁文件（不用改任何模型源码）就能自动翻译：</p>
       <table>
         <thead>
-          <tr><th>兼容问题</th><th>报错现象</th><th>垫片修复方式</th></tr>
+          <tr><th>新软件喊了什么新口令？</th><th>大白话解释</th><th>小补丁怎么帮它翻译？</th></tr>
         </thead>
         <tbody>
-          <tr><td>缺少统一加速器 API</td><td><code>torch has no attribute 'accelerator'</code></td><td>自动把 <code>torch.accelerator</code> 映射到 <code>torch.npu</code></td></tr>
-          <tr><td><code>custom_op</code> 类型注解报错</td><td>PyTorch 2.4 不认 PEP-563 字符串/UnionType</td><td>自动解析注解为底层兼容类型</td></tr>
-          <tr><td>SDPA GQA 参数不兼容</td><td><code>scaled_dot_product_attention</code> 报错</td><td>遇到 <code>enable_gqa=True</code> 时自动 <code>repeat_interleave</code></td></tr>
-          <tr><td>CANN 8.0.RC3 算子缺失</td><td><code>aclnnUpsampleNearestExact2d</code> 报错</td><td><code>nearest-exact</code> 插值自动回退到 CPU 执行后再回 NPU</td></tr>
+          <tr><td><code>torch.accelerator</code></td><td>新版统一的“找显卡”口令，2.4 版不认识</td><td>自动帮它指路到昇腾的 <code>torch.npu</code></td></tr>
+          <tr><td><code>custom_op</code> 新写法</td><td>新版本 Python 的类型注释写法</td><td>自动把新写法转成 2.4 能认的格式</td></tr>
+          <tr><td><code>enable_gqa</code> / <code>nearest-exact</code></td><td>个别老版本昇腾算子还没来得及支持的小功能</td><td>自动换成等价写法，或临时借用 CPU 算完再送回 NPU</td></tr>
         </tbody>
       </table>
     </div>
@@ -224,25 +217,21 @@
 
   <!-- Slide 6 -->
   <section class="slide">
-    <span class="tag">03 · 实操分工</span>
-    <h2>哪些在「终端」操作？哪些在「Notebook」操作？</h2>
+    <span class="tag">03 · 文件放哪 &amp; 怎么分工</span>
+    <h2>哪些放仓库、哪些自己下？哪些在终端敲、哪些在 Notebook 点？</h2>
     <div class="grid2">
       <div class="card">
-        <h3>🖥️ 终端（Terminal）必须做的事</h3>
+        <h3>📁 文件与路径清单（别放错盘！）</h3>
         <ul>
-          <li><strong>1. 建环境</strong>：<code>python3 -m venv --system-site-packages /workspace/envs/qwen_edit_env</code></li>
-          <li><strong>2. 装锁定依赖</strong>：<code>pip install -r requirements.txt</code> 并复制 <code>sitecustomize.py</code></li>
-          <li><strong>3. 下载模型（53.8 GB）</strong>：用 ModelScope <code>snapshot_download</code> 下载到 <code>/workspace/cache/ms/</code></li>
-          <li><strong>4. 启 WebUI</strong>：用 <code>env -u http_proxy ... python3 app_ascend.py</code> 常驻运行</li>
+          <li><strong>仓库自带（放 50GB 持久化盘 <code>/root/work</code>）</strong>：<br/>代码、<code>requirements.txt</code>、<code>sitecustomize.py</code>、<code>app_ascend.py</code>，以及 <code>assets/</code> 里的 <strong>5 张示例原图</strong>。</li>
+          <li><strong>自己下载（放 2.4TB 大盘 <code>/workspace</code>）</strong>：<br/><code>Qwen-Image-Edit-2511</code> 大模型（53.8 GB）和 Python 虚拟环境。</li>
         </ul>
       </div>
       <div class="card">
-        <h3>📓 Notebook（Jupyter）里做的事</h3>
+        <h3>🖥️ 终端操作 vs 📓 Notebook 操作</h3>
         <ul>
-          <li><strong>1. 切换内核</strong>：右上角选择 <code>Python (qwen_edit_env)</code></li>
-          <li><strong>2. 硬件体检</strong>：验证 <code>torch_npu</code>、<code>Ascend910B2</code> 与 BF16 算力</li>
-          <li><strong>3. 逐个跑通 4 个案例</strong>：按 <code>Shift + Enter</code> 实时对比原图与重绘效果</li>
-          <li><strong>4. 调参与看指标</strong>：修改 Prompt、Steps、CFG，打印耗时与峰值显存</li>
+          <li><strong>终端（Terminal）做 4 件事</strong>：建虚拟环境、装依赖、从阿里云 ModelScope 下载 53.8 GB 模型、启动网页画板。</li>
+          <li><strong>Notebook 里做 3 件事</strong>：切换内核、选中格子按 <code>Shift+Enter</code> 跑通 4 个案例、看耗时和显存表。</li>
         </ul>
       </div>
     </div>
@@ -250,60 +239,60 @@
 
   <!-- Slide 7 -->
   <section class="slide">
-    <span class="tag">04 · 必看避坑指南</span>
-    <h2>初学者最容易踩的 4 个坑与注意事项</h2>
+    <span class="tag">04 · 4 个最容易踩的坑</span>
+    <h2>照着做之前，先记住这 4 条保命法则</h2>
     <div class="grid2">
       <div class="card">
-        <h3>1. 磁盘配额别搞混（最常见爆盘）</h3>
-        <p><span class="warn">/root/work</span> 只有 50 GB 持久化空间（放代码和结果图）；<span class="ok">/workspace</span> 有 2.4 TB（放虚拟环境和 53.8 GB 模型权重）。</p>
+        <h3>1. 千万别把大模型下到 <code>/root/work</code></h3>
+        <p><span class="warn">/root/work 只有 50 GB</span>，模型有 53.8 GB，一下就爆盘报错！模型和环境必须放进 <span class="ok">/workspace</span>（2.4 TB）。</p>
       </div>
       <div class="card">
-        <h3>2. 关闭 <code>vae.enable_tiling()</code></h3>
-        <p>910B2 有 64 GB 显存，896 分辨率开启 tiling 反而会在蓝天/人脸留下明显的横竖网格接缝线。</p>
+        <h3>2. 不要开启“切块拼图解码”（<code>enable_tiling</code>）</h3>
+        <p>显存小的卡才需要切块拼图，910B2 有 64 GB 大显存，整张一次解压就行，开了反而在蓝天/人脸上留网格线。</p>
       </div>
       <div class="card">
-        <h3>3. 严禁随意升级锁定包</h3>
-        <p>保持 <code>numpy==1.26.4</code>、<code>gradio==5.50.0</code>、<code>starlette==0.41.3</code>、<code>fastapi==0.115.6</code>，混装会引发 <code>HTTP 500</code>。</p>
+        <h3>3. 不要随意升级锁定好的软件版本</h3>
+        <p>直接用仓库里的 <code>pip install -r requirements.txt</code>，尤其 <code>gradio</code> 和 <code>starlette</code> 必须配对，乱升级会导致网页报 500 错误。</p>
       </div>
       <div class="card">
-        <h3>4. 容器代理拦截 Gradio 回环</h3>
-        <p>启动 WebUI 必须用 <code>env -u http_proxy -u https_proxy ...</code>，否则 Gradio 自检 <code>127.0.0.1:7860</code> 会失败退出。</p>
+        <h3>4. 启动网页画板前要清掉容器代理</h3>
+        <p>容器自带的 <code>http_proxy</code> 会拦截本地回环地址，启动 <code>app_ascend.py</code> 时必须加上 <code>env -u http_proxy ...</code>。</p>
       </div>
     </div>
   </section>
 
   <!-- Slide 8 -->
   <section class="slide">
-    <span class="tag">05 · 核心观测指标</span>
-    <h2>做实验时该看哪些指标？它们有什么作用？</h2>
+    <span class="tag">05 · 核心指标怎么看</span>
+    <h2>跑完代码看到的这些数字，到底有什么用？</h2>
     <table>
       <thead>
-        <tr><th>指标名称</th><th>观测方式</th><th>实测参考值</th><th>实际作用</th></tr>
+        <tr><th>指标</th><th>大白话含义</th><th>实测参考值</th><th>看它有什么用？</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>单图推理耗时 (Elapsed)</strong></td>
-          <td><code>time.perf_counter()</code> + <code>torch.npu.synchronize()</code></td>
-          <td>首次 ~200s / 稳态 ~65s</td>
-          <td>区分“CANN 首次算子编译”与“真实推理速度”，评估部署延迟</td>
+          <td><strong>单图耗时（秒）</strong></td>
+          <td>生成一张图要等多久</td>
+          <td>首次 ~200 秒<br/>之后 ~65 秒</td>
+          <td>理解“首次变慢是因为昇腾芯片要现场编译一次程序”，编好以后就会变快。</td>
         </tr>
         <tr>
-          <td><strong>峰值显存 (HBM Peak)</strong></td>
-          <td><code>torch.npu.max_memory_allocated(0)</code></td>
+          <td><strong>最高显存（HBM Peak）</strong></td>
+          <td>运行过程中最多占了多少“显卡内存”</td>
           <td>~39.1 GB / 64 GB</td>
-          <td>判断是否需要开启 <code>enable_model_cpu_offload</code> 或调小分辨率防止 OOM</td>
+          <td>只要离 64 GB 还有余量，就说明非常安全，不会因为内存不够而崩溃。</td>
         </tr>
         <tr>
-          <td><strong>AICore 利用率</strong></td>
-          <td>终端运行 <code>npu-smi info</code></td>
-          <td>推理期脉冲上升</td>
-          <td>确认计算确实跑在 NPU 核上，而不是意外回退到 CPU 慢速执行</td>
+          <td><strong><code>npu-smi info</code> 里的 <code>AICore(%)</code></strong></td>
+          <td>昇腾芯片当前的忙碌程度（类似任务管理器）</td>
+          <td>跑图时脉冲上升</td>
+          <td>确认计算真的跑在昇腾 AI 芯片上，而不是卡在慢吞吞的 CPU 上。</td>
         </tr>
         <tr>
-          <td><strong>Steps &amp; CFG Scale</strong></td>
-          <td>Pipeline 入参（<code>steps=20, cfg=4.0</code>）</td>
-          <td>Steps 8~20 / CFG 3.5~5.0</td>
-          <td>权衡“生成速度 vs 细节还原度”及“指令遵循强度 vs 画面自然度”</td>
+          <td><strong>Steps &amp; CFG</strong></td>
+          <td>Steps=修几遍；CFG=多严格听你的话</td>
+          <td>Steps 20 / CFG 4.0</td>
+          <td>嫌慢可以把 Steps 调小到 8~12；觉得改得不够狠可以把 CFG 调到 4.5~5.0。</td>
         </tr>
       </tbody>
     </table>
@@ -311,38 +300,38 @@
 
   <!-- Slide 9 -->
   <section class="slide">
-    <span class="tag">06 · 学习路线安排</span>
-    <h2>零基础 4 步渐进完成项目三</h2>
+    <span class="tag">06 · 零基础 4 步学习安排</span>
+    <h2>按这个顺序学，1 小时内从零跑通项目三</h2>
     <div class="grid2">
       <div class="card">
-        <h3>第 1 步：环境与模型准备（约 20 分钟）</h3>
-        <p>在终端按 Notebook 第 1–2 节建好 <code>qwen_edit_env</code>、部署 <code>sitecustomize.py</code>，并从 ModelScope 拉取 <code>Qwen-Image-Edit-2511</code>。</p>
+        <h3>第 1 步（20 分钟）：终端搭好地基</h3>
+        <p>拉取仓库 -> 建 <code>qwen_edit_env</code> -> 装 <code>requirements.txt</code> -> 放进 <code>sitecustomize.py</code> -> 魔搭下载 53.8 GB 模型。</p>
       </div>
       <div class="card">
-        <h3>第 2 步：Notebook 跑通 4 个标准案例（约 20 分钟）</h3>
-        <p>切换内核后逐格执行第 3–5 节，亲眼对比原图与重绘效果，理解“全图语义编辑”与“Mask 羽化融合”的差异。</p>
+        <h3>第 2 步（20 分钟）：Notebook 跑通 4 个案例</h3>
+        <p>切换内核后逐格按 <code>Shift + Enter</code>，亲眼看到“去小票、换球衣、开衫变油画、加气球” 4 张对比图生成。</p>
       </div>
       <div class="card">
-        <h3>第 3 步：指标观测与提示词实验（约 20 分钟）</h3>
-        <p>运行第 6 节汇总耗时与 HBM 显存，尝试修改 <code>seed</code>、<code>steps</code>（如 8 步 vs 20 步）并上传自己的照片测试。</p>
+        <h3>第 3 步（10 分钟）：看懂指标并自己改提示词</h3>
+        <p>运行第 6 节查看耗时与显存表，试着把“红色热气球”改成“飞翔的白鸽”，体会提示词和参数的影响。</p>
       </div>
       <div class="card">
-        <h3>第 4 步：上线 Gradio WebUI 与复盘（约 15 分钟）</h3>
-        <p>在终端启动 <code>app_ascend.py</code>，通过 SSH <code>-L 7860:127.0.0.1:7860</code> 在浏览器亲自画笔涂抹体验。</p>
+        <h3>第 4 步（10 分钟）：打开网页画板自由发挥</h3>
+        <p>终端启动 <code>app_ascend.py</code>，通过 SSH <code>-L 7860:127.0.0.1:7860</code> 在自己电脑浏览器里用画笔涂抹改图。</p>
       </div>
     </div>
   </section>
 
   <!-- Slide 10 -->
   <section class="slide center-hero">
-    <span class="tag">07 · 总结与资料导航</span>
-    <h2>项目三全部资产已归档至 GitHub</h2>
+    <span class="tag">07 · 全部文件已就位</span>
+    <h2>现在就可以对照仓库开始复现！</h2>
     <div class="card" style="margin-top:16px;">
       <ul>
-        <li><strong>零基础教程 Notebook</strong>：<code>X03_QwenImageEdit_Ascend/local_inpainting_ascend_tutorial.ipynb</code></li>
-        <li><strong>交互式 WebUI</strong>：<code>X03_QwenImageEdit_Ascend/app_ascend.py</code></li>
-        <li><strong>锁定依赖与垫片</strong>：<code>requirements.txt</code> · <code>requirements_freeze.txt</code> · <code>sitecustomize.py</code></li>
-        <li><strong>演示文稿（按 <code>Ctrl/Cmd + P</code> 可直接导出 PDF）</strong>：<code>slides/X03_Ascend_Inpainting_Slides.html</code></li>
+        <li><strong>零基础入门 Notebook</strong>：<code>X03_QwenImageEdit_Ascend/local_inpainting_ascend_tutorial.ipynb</code></li>
+        <li><strong>5 张示例原图（无需再找）</strong>：<code>X03_QwenImageEdit_Ascend/assets/</code></li>
+        <li><strong>网页画板启动脚本</strong>：<code>X03_QwenImageEdit_Ascend/app_ascend.py</code></li>
+        <li><strong>锁定依赖与小补丁</strong>：<code>requirements.txt</code> · <code>sitecustomize.py</code></li>
       </ul>
     </div>
   </section>
@@ -350,7 +339,7 @@
 </div>
 
 <div class="nav">
-  <div>使用键盘 <code>←</code> / <code>→</code> 或点击按钮翻页 · 打印可导出 PDF</div>
+  <div>键盘 <code>←</code> / <code>→</code> 翻页 · 浏览器按 <code>Cmd/Ctrl + P</code> 可导出 PDF</div>
   <div>
     <button onclick="go(-1)">← 上一页</button>
     <span id="counter" style="margin:0 12px;">1 / 10</span>

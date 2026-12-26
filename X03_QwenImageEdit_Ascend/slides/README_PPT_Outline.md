@@ -1,14 +1,12 @@
-# 项目三 PPT 大纲：基于昇腾 910B2 的 Qwen-Image-Edit 局部重绘零基础实战
+# 项目三 PPT 大纲（零基础大白话版）
 
-1. **封面**：项目定位（国产算力 Ascend 910B2 + Qwen-Image-Edit-2511）、核心产出（Notebook + WebUI + 锁定依赖）。
-2. **项目目标与 4 类实测成果**：物品消除（`4.png`）、参考图换衣（`2-clothes.png`）、风格化局部重绘（`1-style.png`）、文本引导生成（`3.png`）。
-3. **知识点 1 — 模型架构**：Qwen2.5-VL（多模态编码）+ MMDiT Transformer（潜空间去噪）+ 3D VAE（像素编解码），以及为何选用 `QwenImageEditPlusPipeline`。
-4. **知识点 2 — 局部重绘原理**：全图语义编辑 vs 遮罩外扩（Mask Grow）+ 高斯羽化融合（`blend_with_mask`）的适用场景与优劣。
-5. **知识点 3 — 910B2 适配与 `sitecustomize.py`**：PyTorch 2.4.0 ↔ Diffusers 0.37.0 与 CANN 8.0.RC3 的 4 项核心兼容修复。
-6. **实操分工（终端 vs Notebook）**：
-   - 终端：建虚拟环境、装 `requirements.txt`、放垫片、ModelScope 下载 53.8 GB 模型、启动 WebUI。
-   - Notebook：选内核、硬件体检、逐格运行 4 个案例、观测耗时与显存。
-7. **避坑清单**：50 GB 持久化盘 vs 2.4 TB 临时盘、关闭 `vae.enable_tiling()` 消除网格线、锁定依赖防 `HTTP 500`、启动 WebUI 前 `unset` 代理。
-8. **关键指标与作用**：推理耗时（区分首次 CANN 编译 vs 稳态）、峰值 HBM 显存（防 OOM）、`npu-smi` AICore 利用率、Steps/CFG 调参权衡。
-9. **零基础 4 步学习路线**：第 1 步环境与模型 -> 第 2 步 Notebook 4 案例 -> 第 3 步指标与调参 -> 第 4 步 WebUI 体验。
-10. **总结与仓库文件导航**。
+1. **封面**：在昇腾 910B2 上搭建“指哪改哪”的 AI 局部改图工具。
+2. **4 个效果目标**：抹掉多余物体（`4.png`）、按参考图换衣（`2-clothes.png`）、局部换油画风（`1-style.png`）、看文字加红色热气球（`3.png`）。
+3. **大白话原理（一）— 三人美术工作室**：眼睛和翻译官（Qwen2.5-VL）+ 画师（MMDiT）+ 压缩包与还原器（VAE），以及为什么用 `QwenImageEditPlusPipeline`。
+4. **大白话原理（二）— 怎么拼回原图才不假**：整张图直接交卷 vs PS 套索外扩 + 边缘涂虚（羽化）贴回高清原图。
+5. **大白话原理（三）— 翻译小补丁 `sitecustomize.py`**：解决新画图库与老版 PyTorch 2.4 / 昇腾算子之间“鸡同鸭讲”的问题。
+6. **文件放哪 & 怎么分工**：代码和 5 张示例图（`assets/`）放 50GB `/root/work`；53.8GB 模型和环境放 2.4TB `/workspace`；终端操作 vs Notebook 操作。
+7. **4 个最容易踩的坑**：磁盘配额、关闭切块拼图解码（`enable_tiling`）、锁定版本、启动 WebUI 前清掉代理。
+8. **核心指标怎么看**：耗时（首次芯片编译 vs 之后稳态）、最高显存（~39GB/64GB 防爆内存）、`AICore(%)`（确认跑在芯片上）、Steps/CFG（修几遍与多听话）。
+9. **零基础 4 步学习安排**：搭地基（20 分钟）-> 跑通 4 案例（20 分钟）-> 看指标改提示词（10 分钟）-> 开网页画板体验（10 分钟）。
+10. **总结与文件导航**。
